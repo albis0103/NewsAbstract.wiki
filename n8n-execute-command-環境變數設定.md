@@ -6,7 +6,7 @@
 - `GEMINI_API_KEY`: Google Gemini API 金鑰
 - `JINA_API_KEY`: Jina AI 爬蟲 API 金鑰
 - `NODES_EXCLUDE`: 必須設為 `[]` 以解鎖 Execute Command 等進階節點
-
+`$env:PYTHONIOENCODING="utf-8"; $env:NODES_EXCLUDE="[]"; npx n8n`
 ## 💻 啟動指令 (依作業系統區分)
 
 ### 🪟 Windows 環境 (使用 PowerShell)
