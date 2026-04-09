@@ -1,3 +1,10 @@
+## python request library
+requests.post(url, json = data, headers = headers)#發送post request<br>
+response.raise_for_status()#if 失敗(非200)拋出http error <br><br>
+response = requests.post(url, json = data, headers = headers)<br>
+try:response.raise_for_status()<br>
+except requests.exceptions.HTTPError as httperr:<br>
+print(f"httperror:{httperr}")<br>
 ## Mail library
 -JavaMailSender<br>
 :負責連線 SMTP 伺服器（如 Mailtrap/Gmail），把信「射」出去。它是一個介面，底層由 Spring 實作。<br>
