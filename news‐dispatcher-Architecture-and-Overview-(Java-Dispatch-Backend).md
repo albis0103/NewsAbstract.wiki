@@ -5,24 +5,27 @@ news-dispatcher is a B2B automated cybersecurity news dispatch system built on S
 ## Internal Architecture and Data Flow
 This module utilizes a standard MVC architecture to interact with MongoDB and trigger SMTP services:
 ```mermaid
-graph TD
-    %% External Trigger
-    n8n[n8n input \n news summary] -->|1. Execute Command| JAR[Execute Java JAR <br>JVM Starts<br/>Tomcat listens on :8081]
-    n8n -->|2. HTTP POST /app/v1| Controller
+sequenceDiagram
+    autonumber
+    participant n8n as n8n Workflow Engine
+    participant Java as Java Dispatcher (Spring Boot)
+    participant DB as MongoDB Atlas
+    participant Out as SMTP / Teams Alerts
 
-    subgraph Spring_Boo [Spring Boot backend]
-        Controller[Controller] -->|Call dispatcherService.sendToAllCustomer| Service[Service]
-        Service -->|CRUD Request<br>customerRepository.findAll| Repo[CustomerRepository]
-        Repo -.->|Mapping| Entity[Customer Model]
-    end
+    n8n->>Java: HTTP POST /app/v1 (Analysis Payload)
+    activate Java
     
-    %% External Integrations
-    Repo <-->|Return List<br>list customers| MongoDB[(MongoDB Atlas)]
-    Service -->|Dispatch Mail<br>Inital SimpleMailMessage<br>mail.Sender.send message| SMTP[SMTP]
-    %% Styling
-    style MongoDB fill:#47A248,color:#fff
-    style SMTP fill:#150E56,color:#fff
+    Note over Java: Controller Receives Request
     
+    Java->>DB: Query Active Customer Contacts
+    DB-->>Java: Return Customer List & Tech Stacks
+    
+    Note over Java: Service Logic: <br/>Filter Customers by Impact
+    
+    Java->>Out: Dispatch Targeted Alerts
+    
+    Java-->>n8n: Return Dispatch Status (JSON)
+    deactivate Java
 ```
 ## Configuration Reference (application.properties)
 Before launching the project, ensure the resources are correctly configured:<br>
