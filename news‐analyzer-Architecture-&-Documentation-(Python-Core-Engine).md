@@ -1,6 +1,6 @@
 # news-analyzer Architecture & Documentation (Python Core Engine)
 ## Module Responsibilities
-The news-analyzer serves as the "AI Computing Brain" of the system, primarily responsible for semantic analysis and summary generation. It does not expose a direct API; instead, it is invoked by n8n via terminal commands (Execute Command) and returns comprehensive data in JSON format.
+The news-analyzer serves as the "AI Computing Brain" of the system, primarily responsible for semantic analysis and summary generation. It        is invoked by n8n via REST API(HTTP POST) and returns comprehensive data in JSON format.
 
 ## Sequence Diagram
 The following diagram illustrates the internal process when n8n triggers the Python analysis engine:
@@ -8,24 +8,21 @@ The following diagram illustrates the internal process when n8n triggers the Pyt
 ```mermaid
 sequenceDiagram
     autonumber
-    participant UI as Analyzer UI (HTML)
-    participant n8n as n8n Webhook
-    participant Py as SecOps Core Engine (Python)
-    participant Res as Response Node (HTML)
+    participant UI as Frontend UI
+    participant n8n as n8n Engine
+    participant Py as NLP API Service (Python :8000)
+    participant DB as MongoDB Atlas
 
-    UI->>n8n: POST News URL
-    n8n->>Py: Execute newsabstract.py --url [URL]
-    
+    UI->>n8n: Trigger Webhook (News URL)
+    n8n->>Py: HTTP POST /analyze
+
     activate Py
-    Note over Py: (Internal Pipeline)
-    Py->>Py: 1. Fetch Content (via Jina Reader API)
-    Py->>Py: 2. Generate News Summary (news_summary.py, via Gemini API)
-    Py->>Py: 3. Extract Keywords & Match (silimarity.py, via Word2vec and cosine similarity)
-    Py-->>n8n: Return Integrated Analysis (Full JSON)
+    Py->>Py: 1. Fetch Content (Jina Reader)
+    Py->>Py: 2. Generate Summary (Gemini API)
+    Py->>DB: 3. Fetch Client Tech Features
+    Py->>Py: 4. Semantic Match (Word2Vec)
+    Py-->>n8n: Return JSON Payload
     deactivate Py
-
-    n8n-->>Res: Pass Analysis Data
-    Res-->>Res: Render Dashboard (Top 20 Customers)
 ```
 ## Core Script Descriptions
 - newsabstract.py: The main entry point of the program. It coordinates other scripts and begins by fetching the news content through the Jina Reader API.
