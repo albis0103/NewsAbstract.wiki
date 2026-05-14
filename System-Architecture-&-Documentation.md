@@ -16,7 +16,7 @@ graph TD
     %% 1. Frontend & Orchestration Layer
     %% ==========================================
     subgraph Frontend_Orchestration ["Frontend & Orchestration Layer"]
-        UI["Analyzer UI <br> (HTML / JS)"]
+        UI["Analyzer UI <br> (Nginx)"]
         N8N{"n8n Workflow Engine"}
     end
 
