@@ -13,9 +13,9 @@ graph LR
     RSS(("External RSS Feeds <br/> (XML)"))
 
     subgraph Ingestion_Pipeline ["RSS Ingestion Pipeline (Docker)"]
-        CRAW["news-crawler <br/> (Python / requests)"]
+        CRAW["news-crawler <br/> (Producer)"]
         KAFKA(("Kafka Broker <br/> (KRaft Mode)"))
-        API["dashboard-api <br/> (FastAPI / BFF)"]
+        API["dashboard-api <br/> (Consumer)"]
     end
 
     subgraph Storage_Presentation ["Storage & Presentation"]
