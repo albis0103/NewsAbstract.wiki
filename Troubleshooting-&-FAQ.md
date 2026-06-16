@@ -1,6 +1,15 @@
 # Troubleshooting & FAQ
 This page documents the most common challenges and solutions encountered during the development and deployment of the SecOps News System. It serves as a reference for future maintenance.
 
+## Docker install trouble on windows
+**Q1** : C:\ProgramData\DockerDesktop must be owned Trouble
+Ans:remove old directory, re-execute Docker-Desktop-Installer from Administrator permission
+```
+Remove-Item -Recurse -Force "C:\ProgramData\DockerDesktop"
+cd "$env:USERPROFILE\Downloads"
+Start-Process 'Docker Desktop Installer.exe' -Verb RunAs
+```
+
 ## Java Dispatcher (Email Dispatching) Issues
  **Q1** : The application logs hang at "preparing send email to..." and stop responding.
 Root Cause Analysis: This is typically caused by incomplete mail construction logic in Spring Boot, where the system attempts to send an email object before it is fully initialized.<br>
