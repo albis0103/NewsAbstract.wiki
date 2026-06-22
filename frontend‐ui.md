@@ -27,7 +27,8 @@ DISPATCHER_URL | :8080/app/v1 | Mass dispatch (news-dispatcher)
 <li><code>pendingHtml</code> — rendered email HTML awaiting dispatch confirmation.</li>
 </ul>
 <h2>Flow</h2>
-<pre><code class="language-mermaid">sequenceDiagram
+```mermaid
+sequenceDiagram
   participant U as User
   participant loadFeed
   participant openNewsModal
@@ -35,21 +36,23 @@ DISPATCHER_URL | :8080/app/v1 | Mass dispatch (news-dispatcher)
   participant openDigestModal
   participant addToQueue
   participant confirmDispatch
-  U-&gt;&gt;loadFeed: page load / 30s interval
-  loadFeed--&gt;&gt;U: render cards
-  U-&gt;&gt;openNewsModal: click card
-  U-&gt;&gt;triggerAnalysis: click "Analyze"
-  triggerAnalysis--&gt;&gt;openDigestModal: json { data, similarity }
-  U-&gt;&gt;addToQueue: click "Add to digest"
-  alt queue &lt; 3
-    addToQueue-&gt;&gt;loadFeed: saveQueue -&gt; reload
+  U->>loadFeed: page load / 30s interval
+  loadFeed-->>U: render cards
+  U->>openNewsModal: click card
+  U->>triggerAnalysis: click "Analyze"
+  triggerAnalysis-->>openDigestModal: json { data, similarity }
+  U->>addToQueue: click "added"
+  alt queue < 3
+    addToQueue->>loadFeed: saveQueue → reload
   else queue === 3
-    addToQueue-&gt;&gt;addToQueue: POST /render -&gt; pendingHtml
-    addToQueue--&gt;&gt;U: openPreviewModal(html)
-    U-&gt;&gt;confirmDispatch: click "Dispatch"
-    confirmDispatch-&gt;&gt;loadFeed: clearQueue -&gt; reload
+    addToQueue->>addToQueue: POST /render → pendingHtml
+    addToQueue-->>U: openPreviewModal(html)
+    U->>confirmDispatch: click "Dispatch"
+    confirmDispatch->>loadFeed: clearQueue → reload
   end
-</code></pre>
+```
+```
+
 <h2>Modals</h2>
 <p><strong>News Preview</strong> — shows the raw title / summary of a clicked card, with an "Analyze" button.</p>
 <p><strong>Digest Editor</strong> — left: six editable fields (title, date, scope, impact, summary, url); right: Word2Vec customer similarity (Top 20). Fields are pre-filled from the JSON returned by n8n and can be edited.</p>
