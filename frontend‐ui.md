@@ -27,6 +27,7 @@ DISPATCHER_URL | :8080/app/v1 | Mass dispatch (news-dispatcher)
 <li><code>pendingHtml</code> — rendered email HTML awaiting dispatch confirmation.</li>
 </ul>
 <h2>Flow</h2>
+
 ```mermaid
 sequenceDiagram
   participant U as User
@@ -51,7 +52,7 @@ sequenceDiagram
     confirmDispatch->>loadFeed: clearQueue → reload
   end
 ```
-```
+
 
 <h2>Modals</h2>
 <p><strong>News Preview</strong> — shows the raw title / summary of a clicked card, with an "Analyze" button.</p>
